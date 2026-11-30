@@ -89,6 +89,11 @@ When you have created the native FreeRTOS project, you can configure the real-ti
 using the **FreeRTOSConfig.h** file. Please refer to the
 [FreeRTOS documentation](https://www.freertos.org/a00110.html) for more information on the specific settings.
 
+The native FreeRTOS V11.3.3 configuration template defaults to 32-bit ticks.
+If your native project depends on 64-bit ticks, keep `configTICK_TYPE_WIDTH_IN_BITS` set to `TICK_TYPE_WIDTH_64_BITS`.
+For SMP projects with core affinity enabled, `configIDLE_AFFINITY` can pin each idle task to its corresponding core.
+These template changes do not affect the CMSIS-RTOS2 configuration.
+
 ### Interrupt Priority Configuration {#interrupt_priority_config}
 
 FreeRTOS implements critical sections using the

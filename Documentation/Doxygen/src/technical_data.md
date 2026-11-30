@@ -25,6 +25,7 @@ The following list briefly describes the limitations and unsupported features of
 - `osSemaphoreGetName` is not implemented and always returns NULL.
 - `osMessageQueueGetName` is not implemented and always returns NULL.
 - `osMessageQueuePut` and `osMessageQueueGet` always ignore message priority.
+- Ensure no threads are blocked on a mutex, semaphore, or message queue before deleting it. As of FreeRTOS V11.3.3, the bundled `configASSERT` halts the system if a thread is still waiting on one of these objects at deletion.
 - *Process Isolation (Functional Safety)* functions are not implemented.
 
 ## Validation Suite Results
